@@ -2,6 +2,9 @@ const express = require('express')
 const app = express() 
 const PORT = 3006
 
+app.use(express.json())
+
+
 let persons = [
     { 
       "id": 1,
@@ -48,6 +51,7 @@ app.get('/api/persons/:id', (request, response) => {
 })
 
 
+
 app.delete('/api/persons/:id', (request, response) => { 
     const id = Number(request.params.id)
     persons = persons.filter(entry => entry.id != id)
@@ -55,7 +59,29 @@ app.delete('/api/persons/:id', (request, response) => {
 
 })
 
+
+const generatedId = () => { 
+    const maxID = persons.length > 0  ? Math.max(...persons.map(n => n.id)) : 0 
+    return maxID +1 
+}
+
+
+app.post('/api/persons', (request, response) => { 
+    const body = request.body 
+    let entry = { 
+      id: generatedId(), 
+      name: body.name, 
+      number: body.number, 
+    }
+
+    persons = persons.push(entry)
+    response.json(entry)
+
+})
+
+
 app.listen(PORT, () => {
     console.log(`Server active on ${PORT}`)
 })
+
 
