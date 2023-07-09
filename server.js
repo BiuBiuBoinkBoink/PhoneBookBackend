@@ -68,13 +68,34 @@ const generatedId = () => {
 
 app.post('/api/persons', (request, response) => { 
     const body = request.body 
+
+
+    if(!body.name) { 
+      //custom error message 
+      return response.status(400).json({error: 'name is missing'})
+    }
+
+
+    if (!body.number) { 
+      // custom error 
+      return response.status(418).json({error: ' number is missing'})
+    }
+
+
+    if (persons.some(entry => entry.name === body.name)) { 
+      // return error 
+      return response.status(409).json({error: 'name must be unique'})
+
+    }
+
+
     let entry = { 
       id: generatedId(), 
       name: body.name, 
       number: body.number, 
     }
 
-    persons = persons.push(entry)
+    persons.push(entry)
     response.json(entry)
 
 })
