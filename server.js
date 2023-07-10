@@ -1,8 +1,16 @@
 const express = require('express')
 const app = express() 
+const morgan = require('morgan')
 const PORT = 3006
 
 app.use(express.json())
+app.use(morgan('tiny'))
+
+morgan.token('object', function (request, response) { 
+  return `${JSON.stringify(request.body)}`
+})
+app.use(morgan(':object'))
+
 
 
 let persons = [
